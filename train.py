@@ -1,16 +1,6 @@
 """
 Freight rate prediction with machine learning.
 
-Pipeline:
-  1. Load train / validation / template / December chart inputs.
-  2. Feature engineering (seasonality, lane geometry, log-distance).
-  3. Time-based validation: train Jan-Sep, evaluate Oct.
-     Compare Ridge regression vs HistGradientBoosting (rate-per-mile target).
-  4. Retrain the winning model family as a 3-model ensemble on all
-     clean Jan-Oct data.
-  5. Predict validation.csv -> validation_predictions.csv
-     Predict december-chart-inputs.csv -> december_chart_inputs.csv
-
 Notes from EDA:
   - Negative weights are sign-flipped corruptions -> abs().
   - ~1.2% of posted rates are gross outliers (rate/mile outside 0.8-5)

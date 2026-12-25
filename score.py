@@ -5,10 +5,6 @@ from pathlib import Path
 
 import os
 import matplotlib
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import accuracy_score
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -29,43 +25,6 @@ FIXED_DISTANCE = 360.0
 FIXED_EQUIPMENT = "Dry Van"
 FIXED_WEIGHT = 32_000.0
 
-def train():
-    print("Starting training mode...")
-
-    # Check dataset
-    if not DATA_DIR.is_file():
-        raise FileNotFoundError(
-            f"Dataset not found: {DATA_DIR}"
-        )
-
-    # Load dataset
-    df = pd.read_csv(DATA_DIR)
-    X = df.drop(columns=["predicted_rate"])
-    y = df["predicted_rate"]
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=0.2,
-        random_state=42
-    )
-    model = RandomForestRegressor(
-        n_estimators=200,
-        max_depth=None,
-        min_samples_split=2,
-        random_state=42,
-        n_jobs=-1
-    )
-
-    # model.fit(X_train, y_train)
-    # model.fit(df)
-    # print("Dataset loaded successfully!")
-
-    # print("Dataset shape:", df.shape)
-
-    # print("\nDataset preview:")
-    print(df.head())
-    # print(df.head())
 
 def fail(message: str) -> None:
     raise SystemExit(f"ERROR: {message}")
